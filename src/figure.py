@@ -35,8 +35,10 @@ for ax, (part, title) in zip(axes, PANELS.items()):
     ax.set_axisbelow(True)
     ax.tick_params(length=0, colors=MUTED)
     ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.set_xlabel("Hourly AUPRC (dot: mean, line: 95% patient bootstrap interval)", color=MUTED, fontsize=8.5)
+    ax.xaxis.set_major_locator(plt.MultipleLocator(0.05))
 top = max(v["auprc"]["ci"][1] for p in PANELS for v in result["metrics"][p].values())
 axes[0].set_xlim(0, top * 1.18)
+fig.supxlabel("Hourly AUPRC (dot: mean over seeds, line: 95% patient bootstrap interval)",
+              color=MUTED, fontsize=9)
 fig.tight_layout()
 fig.savefig(ROOT / "results" / "auprc.png", dpi=200)
