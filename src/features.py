@@ -3,8 +3,12 @@
 import numpy as np
 import pandas as pd
 
-from data import MEASURED, STATIC, VITALS
+import data
+from data import STATIC
 
+# EtCO2 is never measured in hospital A, so no model can learn it.
+MEASURED = [name for name in data.MEASURED if name != "EtCO2"]
+VITALS = [name for name in data.VITALS if name != "EtCO2"]
 WINDOW = 6
 NEVER = 1000.0  # hours since last measurement when there is none
 
